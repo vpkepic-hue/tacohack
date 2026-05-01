@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{AF041675-F00D-4A72-B40F-78D0C4BB72D9}</ProjectGuid>
+    <RootNamespace>csgo-cheat</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>csgo</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IncludePath>includes\directx\include;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;$(IncludePath)</IncludePath>
+    <LibraryPath>includes\directx\libaries;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Lib;$(LibraryPath)</LibraryPath>
+    <OutDir>.\output\debug\</OutDir>
+    <IntDir>.\intermediates\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>.\output\release\</OutDir>
+    <IntDir>.\intermediates\</IntDir>
+    <LibraryPath>$(SolutionDir)directx/libraries;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Lib\x86;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(SolutionDir)directx/include;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;$(IncludePath)</IncludePath>
+    <LinkKeyFile>.\key.snk</LinkKeyFile>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;debug_build;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/std:c++latest %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/std:c++latest %(AdditionalOptions)</AdditionalOptions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="core\config\config.cpp" />
+    <ClCompile Include="core\discord_rpc\discord_rpc_load.cpp" />
+    <ClCompile Include="core\discord_rpc\SourceFiles\connection_win.cpp" />
+    <ClCompile Include="core\discord_rpc\SourceFiles\discord_register_win.cpp" />
+    <ClCompile Include="core\discord_rpc\SourceFiles\discord_rpc.cpp" />
+    <ClCompile Include="core\discord_rpc\SourceFiles\rpc_connection.cpp" />
+    <ClCompile Include="core\discord_rpc\SourceFiles\serialization.cpp" />
+    <ClCompile Include="core\features\cheats\aimbot.cpp" />
+    <ClCompile Include="core\features\cheats\autowall.cpp" />
+    <ClCompile Include="core\features\cheats\backtrack.cpp" />
+    <ClCompile Include="core\features\cheats\chams.cpp" />
+    <ClCompile Include="core\features\cheats\custom_hud.cpp" />
+    <ClCompile Include="core\features\cheats\engine_prediction.cpp" />
+    <ClCompile Include="core\features\cheats\events.cpp" />
+    <ClCompile Include="core\features\cheats\jumpstats.cpp" />
+    <ClCompile Include="core\features\cheats\misc.cpp" />
+    <ClCompile Include="core\features\cheats\nade_pred.cpp" />
+    <ClCompile Include="core\features\cheats\skins\glovechanger.cpp" />
+    <ClCompile Include="core\features\cheats\skins\knifehook.cpp" />
+    <ClCompile Include="core\features\cheats\skins\parser.cpp" />
+    <ClCompile Include="core\features\cheats\skins\skinchanger.cpp" />
+    <ClCompile Include="core\features\cheats\visuals.cpp" />
+    <ClCompile Include="core\hooks\hooks.cpp" />
+    <ClCompile Include="core\menu\menu.cpp" />
+    <ClCompile Include="core\menu\gui.cpp" />
+    <ClCompile Include="dependencies\minhook\buffer.c" />
+    <ClCompile Include="dependencies\minhook\hde\hde32.c" />
+    <ClCompile Include="dependencies\minhook\hde\hde64.c" />
+    <ClCompile Include="dependencies\minhook\hook.c" />
+    <ClCompile Include="dependencies\minhook\trampoline.c" />
+    <ClCompile Include="dependencies\interfaces\interfaces.cpp" />
+    <ClCompile Include="dependencies\math\math.cpp" />
+    <ClCompile Include="dependencies\utilities\aes256\aes256.cpp" />
+    <ClCompile Include="dependencies\utilities\console\console.cpp" />
+    <ClCompile Include="dependencies\utilities\csgo.cpp" />
+    <ClCompile Include="dependencies\utilities\netvars\netvars.cpp" />
+    <ClCompile Include="dependencies\utilities\protect.cpp" />
+    <ClCompile Include="dependencies\utilities\renderer\renderer.cpp" />
+    <ClCompile Include="dependencies\utilities\utilities.cpp" />
+    <ClCompile Include="core\main.cpp" />
+    <ClCompile Include="ImGui\Backends\imgui_impl_dx9.cpp" />
+    <ClCompile Include="ImGui\Backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="ImGui\imgui.cpp" />
+    <ClCompile Include="ImGui\imgui_demo.cpp" />
+    <ClCompile Include="ImGui\imgui_draw.cpp" />
+    <ClCompile Include="ImGui\imgui_tables.cpp" />
+    <ClCompile Include="ImGui\imgui_widgets.cpp" />
+    <ClCompile Include="source-sdk\math\vector3d.cpp" />
+    <ClCompile Include="source-sdk\math\view_matrix.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="core\config\config.h" />
+    <ClInclude Include="core\discord_rpc\discord_rpc.h" />
+    <ClInclude Include="core\discord_rpc\Includes\discord_register.h" />
+    <ClInclude Include="core\discord_rpc\Includes\discord_rpc.h" />
+    <ClInclude Include="core\discord_rpc\singleton.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\backoff.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\connection.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\msg_queue.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\allocators.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\cursorstreamwrapper.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\document.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\encodedstream.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\encodings.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\error\en.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\error\error.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\filereadstream.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\filewritestream.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\fwd.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\biginteger.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\clzll.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\diyfp.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\dtoa.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\ieee754.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\itoa.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\meta.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\pow10.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\regex.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\stack.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\strfunc.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\strtod.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\internal\swap.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\istreamwrapper.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\memorybuffer.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\memorystream.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\msinttypes\inttypes.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\msinttypes\stdint.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\ostreamwrapper.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\pointer.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\prettywriter.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\rapidjson.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\reader.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\schema.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\stream.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\stringbuffer.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rapidjson\writer.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\rpc_connection.h" />
+    <ClInclude Include="core\discord_rpc\SourceFiles\serialization.h" />
+    <ClInclude Include="core\features\cheats\events.hpp" />
+    <ClInclude Include="core\features\cheats\skins\glovechanger.hpp" />
+    <ClInclude Include="core\features\cheats\skins\knifehook.hpp" />
+    <ClInclude Include="core\features\cheats\skins\parser.hpp" />
+    <ClInclude Include="core\features\cheats\skins\skinchanger.hpp" />
+    <ClInclude Include="core\features\features.hpp" />
+    <ClInclude Include="core\features\cheats\engine_prediction.hpp" />
+    <ClInclude Include="core\hooks\hooks.hpp" />
+    <ClInclude Include="core\menu\json.h" />
+    <ClInclude Include="core\menu\menu.hpp" />
+    <ClInclude Include="core\menu\variables.hpp" />
+    <ClInclude Include="core\menu\gui.hpp" />
+    <ClInclude Include="core\vars.h" />
+    <ClInclude Include="dependencies\interfaces\animstate.h" />
+    <ClInclude Include="dependencies\interfaces\c_chathud.hpp" />
+    <ClInclude Include="dependencies\interfaces\engine_sound.hpp" />
+    <ClInclude Include="dependencies\interfaces\iv_render_beams.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_weapon_system.hpp" />
+    <ClInclude Include="dependencies\interfaces\networkstringtablecontainer.h" />
+    <ClInclude Include="dependencies\interfaces\physics.h" />
+    <ClInclude Include="dependencies\interfaces\physics.hpp" />
+    <ClInclude Include="dependencies\minhook\buffer.h" />
+    <ClInclude Include="dependencies\minhook\hde\hde32.h" />
+    <ClInclude Include="dependencies\minhook\hde\hde64.h" />
+    <ClInclude Include="dependencies\minhook\hde\pstdint.h" />
+    <ClInclude Include="dependencies\minhook\hde\table32.h" />
+    <ClInclude Include="dependencies\minhook\hde\table64.h" />
+    <ClInclude Include="dependencies\minhook\minhook.h" />
+    <ClInclude Include="dependencies\minhook\trampoline.h" />
+    <ClInclude Include="dependencies\interfaces\c_global_vars_base.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_player_movement.hpp">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</DeploymentContent>
+    </ClInclude>
+    <ClInclude Include="dependencies\interfaces\glow_manager.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_app_system.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_client_state.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_console.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_base_client_dll.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_client_entity_list.hpp" />
+    <ClInclude Include="dependencies\interfaces\ienginetrace.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_game_event_manager.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_input.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_input_system.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_localize.hpp" />
+    <ClInclude Include="dependencies\interfaces\imageformats.h" />
+    <ClInclude Include="dependencies\interfaces\i_material_system.hpp" />
+    <ClInclude Include="dependencies\interfaces\interfaces.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_panel.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_surface.hpp" />
+    <ClInclude Include="dependencies\interfaces\iv_debug_overlay.hpp" />
+    <ClInclude Include="dependencies\interfaces\iv_engine_client.hpp" />
+    <ClInclude Include="dependencies\interfaces\iv_model_info.hpp" />
+    <ClInclude Include="dependencies\interfaces\iv_model_render.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_render_view.hpp" />
+    <ClInclude Include="dependencies\interfaces\i_trace.hpp" />
+    <ClInclude Include="dependencies\math\math.hpp" />
+    <ClInclude Include="dependencies\utilities\aes256\aes256.hpp" />
+    <ClInclude Include="dependencies\utilities\console\console.hpp" />
+    <ClInclude Include="dependencies\utilities\encoding.hpp" />
+    <ClInclude Include="dependencies\utilities\fnv.hpp" />
+    <ClInclude Include="dependencies\utilities\netvars\netvars.hpp" />
+    <ClInclude Include="dependencies\utilities\protect.hpp" />
+    <ClInclude Include="dependencies\utilities\renderer\renderer.hpp" />
+    <ClInclude Include="dependencies\utilities\csgo.hpp" />
+    <ClInclude Include="dependencies\utilities\singleton.hpp" />
+    <ClInclude Include="dependencies\utilities\utilities.hpp" />
+    <ClInclude Include="directx\include\d2d1.h" />
+    <ClInclude Include="directx\include\d2d1effectauthor.h" />
+    <ClInclude Include="directx\include\d2d1effectauthor_1.h" />
+    <ClInclude Include="directx\include\d2d1effecthelpers.h" />
+    <ClInclude Include="directx\include\d2d1effects.h" />
+    <ClInclude Include="directx\include\d2d1effects_1.h" />
+    <ClInclude Include="directx\include\d2d1helper.h" />
+    <ClInclude Include="directx\include\d2d1_1.h" />
+    <ClInclude Include="directx\include\d2d1_1helper.h" />
+    <ClInclude Include="directx\include\d2d1_2.h" />
+    <ClInclude Include="directx\include\d2d1_2helper.h" />
+    <ClInclude Include="directx\include\d2d1_3.h" />
+    <ClInclude Include="directx\include\d2d1_3helper.h" />
+    <ClInclude Include="directx\include\d2dbasetypes.h" />
+    <ClInclude Include="directx\include\d2derr.h" />
+    <ClInclude Include="directx\include\d3d.h" />
+    <ClInclude Include="directx\include\d3d10.h" />
+    <ClInclude Include="directx\include\d3d10effect.h" />
+    <ClInclude Include="directx\include\d3d10misc.h" />
+    <ClInclude Include="directx\include\d3d10sdklayers.h" />
+    <ClInclude Include="directx\include\d3d10shader.h" />
+    <ClInclude Include="directx\include\d3d10_1.h" />
+    <ClInclude Include="directx\include\d3d10_1shader.h" />
+    <ClInclude Include="directx\include\d3d11.h" />
+    <ClInclude Include="directx\include\d3d11sdklayers.h" />
+    <ClInclude Include="directx\include\d3d11shader.h" />
+    <ClInclude Include="directx\include\d3d11shadertracing.h" />
+    <ClInclude Include="directx\include\d3d11_1.h" />
+    <ClInclude Include="directx\include\d3d11_2.h" />
+    <ClInclude Include="directx\include\d3d11_3.h" />
+    <ClInclude Include="directx\include\d3d11_4.h" />
+    <ClInclude Include="directx\include\d3d12.h" />
+    <ClInclude Include="directx\include\d3d12sdklayers.h" />
+    <ClInclude Include="directx\include\d3d12shader.h" />
+    <ClInclude Include="directx\include\d3d12video.h" />
+    <ClInclude Include="directx\include\d3d8.h" />
+    <ClInclude Include="directx\include\d3d8caps.h" />
+    <ClInclude Include="directx\include\d3d8types.h" />
+    <ClInclude Include="directx\include\d3d9.h" />
+    <ClInclude Include="directx\include\d3d9caps.h" />
+    <ClInclude Include="directx\include\d3d9types.h" />
+    <ClInclude Include="directx\include\d3dcaps.h" />
+    <ClInclude Include="directx\include\d3dcommon.h" />
+    <ClInclude Include="directx\include\d3dcompiler.h" />
+    <ClInclude Include="directx\include\d3dcsx.h" />
+    <ClInclude Include="directx\include\d3dtypes.h" />
+    <ClInclude Include="directx\include\d3dx10.h" />
+    <ClInclude Include="directx\include\d3dx10async.h" />
+    <ClInclude Include="directx\include\d3dx10core.h" />
+    <ClInclude Include="directx\include\d3dx10math.h" />
+    <ClInclude Include="directx\include\d3dx10mesh.h" />
+    <ClInclude Include="directx\include\d3dx10tex.h" />
+    <ClInclude Include="directx\include\d3dx11.h" />
+    <ClInclude Include="directx\include\d3dx11async.h" />
+    <ClInclude Include="directx\include\d3dx11core.h" />
+    <ClInclude Include="directx\include\d3dx11tex.h" />
+    <ClInclude Include="directx\include\d3dx9.h" />
+    <ClInclude Include="directx\include\d3dx9anim.h" />
+    <ClInclude Include="directx\include\d3dx9core.h" />
+    <ClInclude Include="directx\include\d3dx9effect.h" />
+    <ClInclude Include="directx\include\d3dx9math.h" />
+    <ClInclude Include="directx\include\d3dx9mesh.h" />
+    <ClInclude Include="directx\include\d3dx9shader.h" />
+    <ClInclude Include="directx\include\d3dx9shape.h" />
+    <ClInclude Include="directx\include\d3dx9tex.h" />
+    <ClInclude Include="directx\include\d3dx9xof.h" />
+    <ClInclude Include="directx\include\dcommon.h" />
+    <ClInclude Include="directx\include\dcomp.h" />
+    <ClInclude Include="directx\include\dcompanimation.h" />
+    <ClInclude Include="directx\include\dcomptypes.h" />
+    <ClInclude Include="directx\include\ddraw.h" />
+    <ClInclude Include="directx\include\dwrite.h" />
+    <ClInclude Include="directx\include\dwrite_1.h" />
+    <ClInclude Include="directx\include\dwrite_2.h" />
+    <ClInclude Include="directx\include\dwrite_3.h" />
+    <ClInclude Include="directx\include\dxgi.h" />
+    <ClInclude Include="directx\include\dxgi1_2.h" />
+    <ClInclude Include="directx\include\dxgi1_3.h" />
+    <ClInclude Include="directx\include\dxgi1_4.h" />
+    <ClInclude Include="directx\include\dxgi1_5.h" />
+    <ClInclude Include="directx\include\dxgi1_6.h" />
+    <ClInclude Include="directx\include\dxgicommon.h" />
+    <ClInclude Include="directx\include\dxgidebug.h" />
+    <ClInclude Include="directx\include\dxgiformat.h" />
+    <ClInclude Include="directx\include\dxgitype.h" />
+    <ClInclude Include="directx\include\dxva2api.h" />
+    <ClInclude Include="directx\include\freetype\config\ftconfig.h" />
+    <ClInclude Include="directx\include\freetype\config\ftheader.h" />
+    <ClInclude Include="directx\include\freetype\config\ftmodule.h" />
+    <ClInclude Include="directx\include\freetype\config\ftoption.h" />
+    <ClInclude Include="directx\include\freetype\config\ftstdlib.h" />
+    <ClInclude Include="directx\include\freetype\freetype.h" />
+    <ClInclude Include="directx\include\freetype\ftadvanc.h" />
+    <ClInclude Include="directx\include\freetype\ftbbox.h" />
+    <ClInclude Include="directx\include\freetype\ftbdf.h" />
+    <ClInclude Include="directx\include\freetype\ftbitmap.h" />
+    <ClInclude Include="directx\include\freetype\ftbzip2.h" />
+    <ClInclude Include="directx\include\freetype\ftcache.h" />
+    <ClInclude Include="directx\include\freetype\ftchapters.h" />
+    <ClInclude Include="directx\include\freetype\ftcid.h" />
+    <ClInclude Include="directx\include\freetype\ftdriver.h" />
+    <ClInclude Include="directx\include\freetype\fterrdef.h" />
+    <ClInclude Include="directx\include\freetype\fterrors.h" />
+    <ClInclude Include="directx\include\freetype\ftfntfmt.h" />
+    <ClInclude Include="directx\include\freetype\ftgasp.h" />
+    <ClInclude Include="directx\include\freetype\ftglyph.h" />
+    <ClInclude Include="directx\include\freetype\ftgxval.h" />
+    <ClInclude Include="directx\include\freetype\ftgzip.h" />
+    <ClInclude Include="directx\include\freetype\ftimage.h" />
+    <ClInclude Include="directx\include\freetype\ftincrem.h" />
+    <ClInclude Include="directx\include\freetype\ftlcdfil.h" />
+    <ClInclude Include="directx\include\freetype\ftlist.h" />
+    <ClInclude Include="directx\include\freetype\ftlzw.h" />
+    <ClInclude Include="directx\include\freetype\ftmac.h" />
+    <ClInclude Include="directx\include\freetype\ftmm.h" />
+    <ClInclude Include="directx\include\freetype\ftmodapi.h" />
+    <ClInclude Include="directx\include\freetype\ftmoderr.h" />
+    <ClInclude Include="directx\include\freetype\ftotval.h" />
+    <ClInclude Include="directx\include\freetype\ftoutln.h" />
+    <ClInclude Include="directx\include\freetype\ftparams.h" />
+    <ClInclude Include="directx\include\freetype\ftpfr.h" />
+    <ClInclude Include="directx\include\freetype\ftrender.h" />
+    <ClInclude Include="directx\include\freetype\ftsizes.h" />
+    <ClInclude Include="directx\include\freetype\ftsnames.h" />
+    <ClInclude Include="directx\include\freetype\ftstroke.h" />
+    <ClInclude Include="directx\include\freetype\ftsynth.h" />
+    <ClInclude Include="directx\include\freetype\ftsystem.h" />
+    <ClInclude Include="directx\include\freetype\fttrigon.h" />
+    <ClInclude Include="directx\include\freetype\fttypes.h" />
+    <ClInclude Include="directx\include\freetype\ftwinfnt.h" />
+    <ClInclude Include="directx\include\freetype\internal\autohint.h" />
+    <ClInclude Include="directx\include\freetype\internal\cffotypes.h" />
+    <ClInclude Include="directx\include\freetype\internal\cfftypes.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftcalc.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftdebug.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftdrv.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftgloadr.h" />
+    <ClInclude Include="directx\include\freetype\internal\fthash.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftmemory.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftobjs.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftpic.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftpsprop.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftrfork.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftserv.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftstream.h" />
+    <ClInclude Include="directx\include\freetype\internal\fttrace.h" />
+    <ClInclude Include="directx\include\freetype\internal\ftvalid.h" />
+    <ClInclude Include="directx\include\freetype\internal\internal.h" />
+    <ClInclude Include="directx\include\freetype\internal\psaux.h" />
+    <ClInclude Include="directx\include\freetype\internal\pshints.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svbdf.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svcfftl.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svcid.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svfntfmt.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svgldict.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svgxval.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svkern.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svmetric.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svmm.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svotval.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svpfr.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svpostnm.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svprop.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svpscmap.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svpsinfo.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svsfnt.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svttcmap.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svtteng.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svttglyf.h" />
+    <ClInclude Include="directx\include\freetype\internal\services\svwinfnt.h" />
+    <ClInclude Include="directx\include\freetype\internal\sfnt.h" />
+    <ClInclude Include="directx\include\freetype\internal\t1types.h" />
+    <ClInclude Include="directx\include\freetype\internal\tttypes.h" />
+    <ClInclude Include="directx\include\freetype\t1tables.h" />
+    <ClInclude Include="directx\include\freetype\ttnameid.h" />
+    <ClInclude Include="directx\include\freetype\tttables.h" />
+    <ClInclude Include="directx\include\freetype\tttags.h" />
+    <ClInclude Include="directx\include\ft2build.h" />
+    <ClInclude Include="ImGui\Backends\imgui_impl_dx9.h" />
+    <ClInclude Include="ImGui\Backends\imgui_impl_win32.h" />
+    <ClInclude Include="ImGui\imconfig.h" />
+    <ClInclude Include="ImGui\imgui.h" />
+    <ClInclude Include="ImGui\imgui_internal.h" />
+    <ClInclude Include="ImGui\imstb_rectpack.h" />
+    <ClInclude Include="ImGui\imstb_textedit.h" />
+    <ClInclude Include="ImGui\imstb_truetype.h" />
+    <ClInclude Include="include\discord_register.h" />
+    <ClInclude Include="include\discord_rpc.h" />
+    <ClInclude Include="source-sdk\classes\client_class.hpp" />
+    <ClInclude Include="source-sdk\classes\collideable.hpp" />
+    <ClInclude Include="source-sdk\classes\convar.hpp" />
+    <ClInclude Include="source-sdk\classes\c_usercmd.hpp" />
+    <ClInclude Include="source-sdk\classes\entities.hpp" />
+    <ClInclude Include="source-sdk\classes\net_channel.hpp" />
+    <ClInclude Include="source-sdk\classes\recv_props.hpp" />
+    <ClInclude Include="source-sdk\classes\studio.hpp" />
+    <ClInclude Include="source-sdk\classes\trace.hpp" />
+    <ClInclude Include="source-sdk\classes\view_setup.h" />
+    <ClInclude Include="source-sdk\math\utl_vector.hpp" />
+    <ClInclude Include="source-sdk\math\vector2d.hpp" />
+    <ClInclude Include="source-sdk\math\vector3d.hpp" />
+    <ClInclude Include="source-sdk\math\view_matrix.hpp" />
+    <ClInclude Include="source-sdk\misc\color.hpp" />
+    <ClInclude Include="source-sdk\sdk.hpp" />
+    <ClInclude Include="source-sdk\structs\animstate.hpp" />
+    <ClInclude Include="source-sdk\structs\dlight.hpp" />
+    <ClInclude Include="source-sdk\structs\materials.hpp" />
+    <ClInclude Include="source-sdk\structs\models.hpp" />
+    <ClInclude Include="source-sdk\structs\surfacedata.h" />
+    <ClInclude Include="source-sdk\structs\vertex_t.hpp" />
+    <ClInclude Include="source-sdk\structs\weaponinfo.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".gitattributes" />
+    <None Include=".gitignore" />
+    <None Include="directx\include\d3dvec.inl" />
+    <None Include="directx\include\d3dx10math.inl" />
+    <None Include="directx\include\d3dx9math.inl" />
+    <None Include="directx\include\d3dx_dxgiformatconvert.inl" />
+    <None Include="key.snk" />
+    <None Include="LICENSE" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="directx\libraries\d2d1.lib" />
+    <Library Include="directx\libraries\d3d10.lib" />
+    <Library Include="directx\libraries\d3d10_1.lib" />
+    <Library Include="directx\libraries\d3d11.lib" />
+    <Library Include="directx\libraries\d3d9.lib" />
+    <Library Include="directx\libraries\d3dcompiler.lib" />
+    <Library Include="directx\libraries\D3DCSX.lib" />
+    <Library Include="directx\libraries\D3DCSXd.lib" />
+    <Library Include="directx\libraries\d3dx10.lib" />
+    <Library Include="directx\libraries\d3dx10d.lib" />
+    <Library Include="directx\libraries\d3dx11.lib" />
+    <Library Include="directx\libraries\d3dx11d.lib" />
+    <Library Include="directx\libraries\d3dx9.lib" />
+    <Library Include="directx\libraries\d3dx9d.lib" />
+    <Library Include="directx\libraries\d3dxof.lib" />
+    <Library Include="directx\libraries\ddraw.lib" />
+    <Library Include="directx\libraries\detours.lib" />
+    <Library Include="directx\libraries\dinput8.lib" />
+    <Library Include="directx\libraries\dsetup.lib" />
+    <Library Include="directx\libraries\dsound.lib" />
+    <Library Include="directx\libraries\dwrite.lib" />
+    <Library Include="directx\libraries\DxErr.lib" />
+    <Library Include="directx\libraries\dxgi.lib" />
+    <Library Include="directx\libraries\dxguid.lib" />
+    <Library Include="directx\libraries\freetype.lib" />
+    <Library Include="directx\libraries\X3DAudio.lib" />
+    <Library Include="directx\libraries\xapobase.lib" />
+    <Library Include="directx\libraries\xapobased.lib" />
+    <Library Include="directx\libraries\XAPOFX.lib" />
+    <Library Include="directx\libraries\XInput.lib" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
